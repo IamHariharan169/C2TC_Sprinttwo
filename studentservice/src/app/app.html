@@ -1,0 +1,68 @@
+<div class="container">
+
+  <h1>Student Management</h1>
+
+  <div class="form-card">
+
+    <h2>Add / Update Student</h2>
+
+    <form>
+
+      <input type="text" placeholder="Full Name" [(ngModel)]="studentForm.fullName" name="fullName">
+
+      <input type="email" placeholder="Email" [(ngModel)]="studentForm.email" name="email">
+
+      <input type="password" placeholder="Password" [(ngModel)]="studentForm.password" name="password">
+
+      <input type="text" placeholder="Role" [(ngModel)]="studentForm.role" name="role">
+
+      <input type="text" placeholder="Phone Number" [(ngModel)]="studentForm.phoneNumber" name="phoneNumber">
+
+      <input type="text" placeholder="Department" [(ngModel)]="studentForm.department" name="department">
+
+      <label>
+        Active Status:
+        <input type="checkbox" [(ngModel)]="studentForm.activeStatus" name="activeStatus">
+      </label>
+
+      <button type="submit" class="btn btn-primary">Save</button>
+
+      <button type="button" class="reset" (click)="resetForm()">Clear</button>
+
+    </form>
+  </div>
+
+  <div class="list-card">
+
+    <h2>Student List</h2>
+
+    <table>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Phone</th>
+        <th>Dept</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+
+      <tr *ngFor="let student of students">
+        <td>{{ student.id }}</td>
+        <td>{{ student.fullName }}</td>
+        <td>{{ student.email }}</td>
+        <td>{{ student.role }}</td>
+        <td>{{ student.phoneNumber }}</td>
+        <td>{{ student.department }}</td>
+        <td>{{ student.activeStatus ? 'Active' : 'Inactive' }}</td>
+
+        <td>
+          <button class="edit" (click)="editStudent(student)">Edit</button>
+          <button class="delete" (click)="deleteStudent(student.id)">Delete</button>
+        </td>
+      </tr>
+    </table>
+
+  </div>
+</div>
